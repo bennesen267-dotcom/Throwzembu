@@ -5,6 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Zip'i ac
+        run: unzip -q "*.zip"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -12,8 +14,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.5
-      - run: gradle build
+      - name: Derle
+        run: gradle build
+        working-directory: throwzembu
       - uses: actions/upload-artifact@v4
         with:
           name: throwzembu
-          path: build/libs/*.jar
+          path: throwzembu/build/libs/*.jar
